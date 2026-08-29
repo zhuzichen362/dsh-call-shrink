@@ -1,0 +1,23 @@
+{
+  "name": "dsh-call-shrink",
+  "pluginId": "call-shrink",
+  "version": "13.0.0",
+  "banner": "v13-EXTREME",
+  "description": "极致调用压缩：去重 + 缓存 + 批量归并，把 N 次 LLM 调用压成 1 次上游调用。",
+  "inject": ["timer"],
+  "platform": {
+    "host": true,
+    "client": true
+  },
+  "clientSlot": "conversation.session.header.utilities",
+  "rpc": [
+    "call-shrink:state",
+    "call-shrink:session-stats",
+    "call-shrink:set-enabled",
+    "call-shrink:reset"
+  ],
+  "source": {
+    "host": "src/host.js",
+    "client": "src/client.js"
+  }
+}

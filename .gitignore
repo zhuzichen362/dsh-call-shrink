@@ -1,0 +1,5 @@
+node_modules/
+.dsh-shrink-cache.json
+.dsh-shrink-usage.json
+*.log
+.DS_Store
