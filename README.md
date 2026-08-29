@@ -2,6 +2,8 @@
 
 **把 N 次 LLM 调用压成 1 次 —— DeepSeek Harness（DSH）的极致调用压缩插件。**
 
+[![Listed on dsh-plugin.org](https://dsh-plugin.org/badges/listed.svg)](https://dsh-plugin.org/plugins/zhuzichen362/dsh-call-shrink) · [GitHub](https://github.com/zhuzichen362/dsh-call-shrink)
+
 > 一句话：在不改变对话结果的前提下，把「去重、缓存、批量归并」做到调用数维度的极限，直接砍掉冗余 API 调用 —— 省 token、省预算、省时间。
 
 ## 它解决了什么
@@ -57,9 +59,25 @@
 
 合并协议：一次上游调用中，每个待答任务用 `[[TASK n START]]…[[TASK n END]]` 包住完整对话，模型需在每个 `[[ANSWER n START]]…[[ANSWER n END]]` 之间输出恰好一个 JSON —— `{"kind":"text","text":"…"}` 或 `{"kind":"tool_calls","tool_calls":[…]}` —— 再按序拆回 N 路原始流。
 
-## 安装（DSH 动态 Cordis 插件）
+## 安装（标准 DSH 插件包 · 推荐）
 
-call-shrink 是 DSH 的**动态 Cordis 插件**（`code.host` + `code.client`），源码即 `src/host.js` 与 `src/client.js`。
+call-shrink 同时打包成符合 [DSH Plugin 规范](https://dsh-plugin.org/submit) 的标准插件（`package.json` 声明 `dsh.bundle`，由 profile boot 自动应用），可被 DSH 内置插件市场 / dsh.market 目录收录：
+
+```sh
+dsh plugin --profile web add dsh-call-shrink
+```
+
+或未发布 npm 前，从本仓库直接安装：
+
+```sh
+dsh plugin --profile web add https://github.com/zhuzichen362/dsh-call-shrink
+```
+
+重启 `dsh web`（桌面端请先把内置 dsh 更新到 0.1.0-rc.6 及以上），会话头会出现「调用压缩」状态点；服务端拦截逻辑在 `index.cjs`（内部加载 `src/host.js`），浏览器端在 `client.js`。
+
+## 安装（动态 Cordis 插件 · 源码注入）
+
+call-shrink 的原始形态是 DSH 的**动态 Cordis 插件**（`code.host` + `code.client`），源码即 `src/host.js` 与 `src/client.js`。
 
 在 DSH 中让代理执行：
 

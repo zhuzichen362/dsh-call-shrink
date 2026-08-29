@@ -1,0 +1,58 @@
+{
+  "name": "dsh-call-shrink",
+  "version": "13.0.0",
+  "description": "把 N 次 LLM 调用压成 1 次 —— DeepSeek Harness（DSH）的极致调用压缩插件：标题短路 + 飞行去重 + 24h 回放缓存 + 批量归并。",
+  "license": "MIT",
+  "main": "./index.cjs",
+  "exports": {
+    ".": "./index.cjs",
+    "./client": "./client.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.cjs",
+    "client.js",
+    "src",
+    "cordis.patch.yml",
+    "README.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "dsh",
+    "deepseek-harness",
+    "cordis",
+    "dsh-plugin",
+    "llm-call-merger",
+    "call-shrink",
+    "batch-merge",
+    "dedup",
+    "cache"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/zhuzichen362/dsh-call-shrink.git"
+  },
+  "homepage": "https://github.com/zhuzichen362/dsh-call-shrink#readme",
+  "bugs": {
+    "url": "https://github.com/zhuzichen362/dsh-call-shrink/issues"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/dsh-client-runtime": ">=0.0.1-rc.1 <0.2.0-0",
+    "@deepseek-ai/dsh-client-ui-slots": ">=0.0.1-rc.1 <0.2.0-0"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "inject": [
+        "@deepseek-ai/dsh-client-runtime",
+        "@deepseek-ai/dsh-client-ui-slots"
+      ]
+    }
+  }
+}
